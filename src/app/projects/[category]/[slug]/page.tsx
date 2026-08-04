@@ -99,23 +99,23 @@ export default async function ProjectPage({ params }: Props) {
     };
 
     return (
-        <div className="min-h-screen bg-blue-200">
-            <Header />
-            <main className="container mx-auto px-4 py-12 max-w-4xl">
+        <div className="min-h-screen bg-neutral-950 flex flex-col">
+            <Header variant="dark" />
+            <main className="flex-grow container mx-auto px-4 py-12 max-w-4xl">
                 {/* Breadcrumb */}
-                <nav className="mb-6 flex items-center gap-2 text-sm text-gray-700">
-                    <Link href="/" className="hover:text-blue-600 transition-colors">
+                <nav className="mb-6 flex items-center gap-2 text-sm text-white/60">
+                    <Link href="/" className="hover:text-blue-400 transition-colors">
                         Home
                     </Link>
-                    <span className="text-gray-500">/</span>
+                    <span className="text-white/30">/</span>
                     <Link
                         href={backLink}
-                        className="hover:text-blue-600 transition-colors capitalize"
+                        className="hover:text-blue-400 transition-colors capitalize"
                     >
                         {category === 'engineering' || category === 'webdev' ? 'Past Projects' : (categoryLabels[category] ?? category)}
                     </Link>
-                    <span className="text-gray-500">/</span>
-                    <span className="text-gray-900 font-medium">{project.title}</span>
+                    <span className="text-white/30">/</span>
+                    <span className="text-white font-medium">{project.title}</span>
                 </nav>
 
                 {/* Header Section */}
@@ -123,7 +123,7 @@ export default async function ProjectPage({ params }: Props) {
                     <Badge className={`${categoryColors[category] ?? "bg-gray-600"} text-white mb-3`}>
                         {categoryLabels[category] ?? category}
                     </Badge>
-                    <h1 className="text-4xl font-bold text-gray-900 mb-3">
+                    <h1 className="text-4xl font-bold text-white mb-3">
                         {project.title}
                     </h1>
                     {/*<p className="text-lg text-gray-700 mb-4">{project.summary}</p>*/}
@@ -139,7 +139,7 @@ export default async function ProjectPage({ params }: Props) {
                                     rel="noopener noreferrer"
                                     className={`inline-flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 shadow-sm ${index === 0
                                         ? "bg-blue-600 text-white hover:bg-blue-700 hover:shadow-md"
-                                        : "bg-white border border-gray-300 text-gray-700 hover:bg-gray-50 hover:border-gray-400"
+                                        : "bg-white/10 border border-white/20 text-white hover:bg-white/20 hover:border-white/30"
                                         }`}
                                 >
                                     {link.name}
@@ -163,11 +163,11 @@ export default async function ProjectPage({ params }: Props) {
                 {/*</div>*/}
 
                 {/* Description */}
-                <section className="mb-10 bg-white rounded-xl p-6 shadow-md border border-blue-200">
-                    <h2 className="text-2xl font-semibold text-gray-900 mb-4">
+                <section className="mb-10 bg-white/5 rounded-xl p-6 shadow-md border border-white/10">
+                    <h2 className="text-2xl font-semibold text-white mb-4">
                         About This Project
                     </h2>
-                    <div className="prose prose-lg max-w-none">
+                    <div className="prose prose-lg prose-invert max-w-none">
                         <ReactMarkdown
                             remarkPlugins={[remarkGfm]}
                             rehypePlugins={[rehypeRaw]}
@@ -175,37 +175,37 @@ export default async function ProjectPage({ params }: Props) {
                                 a: ({ ...props }) => (
                                     <a
                                         {...props}
-                                        className="text-blue-600 hover:text-blue-800"
+                                        className="text-blue-400 hover:text-blue-300"
                                         target="_blank"
                                         rel="noreferrer"
                                     />
                                 ),
                                 p: ({ ...props }) => (
-                                    <p {...props} className="text-gray-700 mb-4" />
+                                    <p {...props} className="text-white/80 mb-4" />
                                 ),
                                 h1: ({ ...props }) => (
                                     <h1
                                         {...props}
-                                        className="text-2xl font-semibold text-gray-900 mt-6 mb-4"
+                                        className="text-2xl font-semibold text-white mt-6 mb-4"
                                     />
                                 ),
                                 h2: ({ ...props }) => (
                                     <h2
                                         {...props}
-                                        className="text-xl font-semibold text-gray-900 mt-6 mb-4"
+                                        className="text-xl font-semibold text-white mt-6 mb-4"
                                     />
                                 ),
                                 h3: ({ ...props }) => (
                                     <h3
                                         {...props}
-                                        className="text-lg font-semibold text-gray-900 mt-4 mb-2"
+                                        className="text-lg font-semibold text-white mt-4 mb-2"
                                     />
                                 ),
                                 ul: ({ ...props }) => (
                                     <ul {...props} className="list-disc ml-6 mb-4" />
                                 ),
                                 li: ({ ...props }) => (
-                                    <li {...props} className="text-gray-700 mb-1" />
+                                    <li {...props} className="text-white/80 mb-1" />
                                 ),
                             }}
                         >
@@ -217,7 +217,7 @@ export default async function ProjectPage({ params }: Props) {
                 {/* Video */}
                 {project.video && (
                     <section className="mb-10">
-                        <h2 className="text-2xl font-semibold text-gray-900 mb-4">
+                        <h2 className="text-2xl font-semibold text-white mb-4">
                             Demo Video
                         </h2>
                         <div className="relative aspect-video w-full overflow-hidden rounded-xl border-4 border-blue-500 shadow-lg">
@@ -236,7 +236,7 @@ export default async function ProjectPage({ params }: Props) {
                 {/* PDF Viewer */}
                 {project.pdf && (
                     <section className="mb-10">
-                        <h2 className="text-2xl font-semibold text-gray-900 mb-4">
+                        <h2 className="text-2xl font-semibold text-white mb-4">
                             Document
                         </h2>
                         <div className="w-full h-[800px] overflow-hidden rounded-xl border-4 border-blue-300 shadow-lg bg-white">
@@ -262,7 +262,7 @@ export default async function ProjectPage({ params }: Props) {
                 {/* Gallery */}
                 {project.images.length > 0 && (
                     <section className="mb-10">
-                        <h2 className="text-2xl font-semibold text-gray-900 mb-4">
+                        <h2 className="text-2xl font-semibold text-white mb-4">
                             Gallery
                         </h2>
                         <div
@@ -275,7 +275,7 @@ export default async function ProjectPage({ params }: Props) {
                                 return (
                                     <figure
                                         key={index}
-                                        className="overflow-hidden rounded-xl bg-white shadow-md border border-blue-200"
+                                        className="overflow-hidden rounded-xl bg-white/5 shadow-md border border-white/10"
                                     >
                                         <Image
                                             src={image}
@@ -285,7 +285,7 @@ export default async function ProjectPage({ params }: Props) {
                                             className="w-full h-auto object-contain"
                                         />
                                         {project.caption && altText && (
-                                            <figcaption className="p-3 text-center text-sm text-gray-600 bg-gray-50">
+                                            <figcaption className="p-3 text-center text-sm text-white/60 bg-white/5">
                                                 {altText}
                                             </figcaption>
                                         )}
@@ -297,16 +297,16 @@ export default async function ProjectPage({ params }: Props) {
                 )}
 
                 {/* Back Button */}
-                <div className="pt-8 border-t border-blue-300">
+                <div className="pt-8 border-t border-white/10">
                     <Link
                         href={backLink}
-                        className="inline-flex items-center px-4 py-2 rounded-lg bg-white border border-gray-300 text-gray-700 hover:bg-gray-50 hover:border-gray-400 transition-all duration-200 shadow-sm"
+                        className="inline-flex items-center px-4 py-2 rounded-lg bg-white/10 border border-white/20 text-white hover:bg-white/20 hover:border-white/30 transition-all duration-200 shadow-sm"
                     >
                         ← Back to {category === 'engineering' || category === 'webdev' ? 'Past Projects' : `${categoryLabels[category] ?? category} Projects`}
                     </Link>
                 </div>
             </main>
-            <Footer />
+            <Footer variant="dark" />
         </div>
     );
 }

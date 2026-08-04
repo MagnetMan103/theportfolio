@@ -65,4 +65,73 @@
   }
 }
 
+@layer utilities {
+  .floaty {
+    animation-name: floaty;
+    animation-timing-function: ease-in-out;
+    animation-iteration-count: infinite;
+  }
+  .fade-in-up {
+    animation: fadeInUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0) rotate(var(--rot, 0deg));
+  }
+  50% {
+    transform: translateY(-16px) rotate(var(--rot, 0deg));
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes portalIn {
+  from {
+    clip-path: circle(0% at var(--x, 50%) var(--y, 50%));
+  }
+  to {
+    clip-path: circle(150% at var(--x, 50%) var(--y, 50%));
+  }
+}
+
+@keyframes portalOut {
+  from {
+    clip-path: circle(150% at var(--x, 50%) var(--y, 50%));
+    opacity: 1;
+  }
+  to {
+    clip-path: circle(0% at var(--x, 50%) var(--y, 50%));
+    opacity: 0;
+  }
+}
+
+.portal-in {
+  animation: portalIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.portal-out {
+  animation: portalOut 0.45s ease-in forwards;
+}
+
+@media (min-width: 1024px) {
+  .flow-box {
+    position: absolute;
+    top: var(--t);
+    left: var(--l);
+    width: var(--w);
+  }
+}
+
 

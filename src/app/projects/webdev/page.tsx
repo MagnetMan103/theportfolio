@@ -12,20 +12,20 @@ export const metadata: Metadata = {
 
 export default function WebDevProjectsPage() {
     return (
-        <div className="min-h-screen bg-blue-200">
-            <Header />
-            <main className="container mx-auto px-4 py-12">
+        <div className="min-h-screen bg-neutral-950 flex flex-col">
+            <Header variant="dark" />
+            <main className="flex-grow container mx-auto px-4 py-12">
                 <div className="mb-8">
-                    <h1 className="text-4xl font-bold text-gray-900 mb-2">
+                    <h1 className="text-4xl font-bold text-white mb-2">
                         Web Development Projects
                     </h1>
-                    <p className="text-lg text-gray-700">
+                    <p className="text-lg text-white/70">
                         React apps, Chrome extensions, and hackathon winners.
                     </p>
                 </div>
                 <ProjectGrid projects={webdevData as Project[]} />
             </main>
-            <Footer />
+            <Footer variant="dark" />
         </div>
     );
 }

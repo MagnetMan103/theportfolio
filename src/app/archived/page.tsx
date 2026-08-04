@@ -6,17 +6,16 @@ import Footer from "~/components/footer";
 
 export default function ArchivedPage() {
     return (
-        <div className="min-h-screen bg-blue-900 border-t border-t-blue-500/30 flex flex-col">
-            <Header />
+        <div className="min-h-screen bg-neutral-950 flex flex-col">
+            <Header variant="dark" />
             <main className="flex-grow">
                 {/* Header section */}
-                <header className="pt-20 pb-16 bg-blue-900">
+                <header className="pt-20 pb-16">
                 <div className="container mx-auto px-6 max-w-6xl">
-                    <h1 className="text-5xl font-extrabold text-blue-100 mb-4
-                        ">
+                    <h1 className="text-4xl font-bold text-white mb-2">
                         Past Projects
                     </h1>
-                    <p className="text-xl text-blue-100 leading-relaxed max-w-3xl">
+                    <p className="text-lg text-white/70 max-w-3xl">
                         These are older projects that were important for my learning journey.
                         They include earlier experiences in engineering, and a long programming journey where I was teaching
                          myself web development (including multiple hackathon top finishes!).
@@ -25,15 +24,15 @@ export default function ArchivedPage() {
             </header>
 
             <div className="container mx-auto px-6 max-w-6xl py-12">
-                
+
                 {/* Engineering Section */}
                 <section className="mb-20">
                     <div className="flex items-center gap-4 mb-8">
-                        <div className="h-px bg-blue-500/50 flex-grow rounded"></div>
+                        <div className="h-px bg-white/15 flex-grow rounded"></div>
                         <h2 className="text-3xl font-bold text-white tracking-wide">
                             Engineering
                         </h2>
-                        <div className="h-px bg-blue-500/50 flex-grow rounded"></div>
+                        <div className="h-px bg-white/15 flex-grow rounded"></div>
                     </div>
                     
                     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -53,11 +52,11 @@ export default function ArchivedPage() {
                 {/* Web Dev Section */}
                 <section className="mb-20">
                     <div className="flex items-center gap-4 mb-8">
-                        <div className="h-px bg-blue-500/50 flex-grow rounded"></div>
+                        <div className="h-px bg-white/15 flex-grow rounded"></div>
                         <h2 className="text-3xl font-bold text-white tracking-wide">
                             Web Development
                         </h2>
-                        <div className="h-px bg-blue-500/50 flex-grow rounded"></div>
+                        <div className="h-px bg-white/15 flex-grow rounded"></div>
                     </div>
                     
                     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -76,7 +75,7 @@ export default function ArchivedPage() {
 
             </div>
             </main>
-            <Footer />
+            <Footer variant="dark" />
         </div>
     );
 }

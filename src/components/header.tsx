@@ -11,9 +11,14 @@ import { HiMenu, HiX } from "react-icons/hi";
 import { FaCog, FaCode, FaGraduationCap, FaArchive } from "react-icons/fa";
 import {FaRegFile} from "react-icons/fa6";
 
-export default function Header() {
+interface HeaderProps {
+    variant?: "light" | "dark";
+}
+
+export default function Header({ variant = "light" }: HeaderProps) {
     const pathname = usePathname() || "/";
     const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+    const isDark = variant === "dark";
 
     const isHome = pathname === "/";
     const isEngineering = pathname.startsWith("/projects/engineering");
@@ -48,7 +53,11 @@ export default function Header() {
         }`;
 
     return (
-        <nav className="sticky top-0 z-50 w-full bg-blue-700/95 backdrop-blur-sm text-white border-b border-blue-600 shadow-lg">
+        <nav
+            className={`sticky top-0 z-50 w-full backdrop-blur-sm text-white shadow-lg border-b ${
+                isDark ? "bg-neutral-900/90 border-white/10" : "bg-blue-700/95 border-blue-600"
+            }`}
+        >
             <div className="container mx-auto px-4">
                 <div className="flex h-16 items-center justify-between">
                     {/* Logo */}
@@ -93,7 +102,7 @@ export default function Header() {
 
                 {/* Mobile Navigation Dropdown */}
                 {mobileMenuOpen && (
-                    <div className="md:hidden py-3 border-t border-blue-500/30">
+                    <div className={`md:hidden py-3 border-t ${isDark ? "border-white/10" : "border-blue-500/30"}`}>
                         <div className="flex flex-col space-y-1">
                             {navLinks.map((link) => (
                                 <Link

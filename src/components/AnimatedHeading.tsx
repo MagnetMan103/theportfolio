@@ -2,7 +2,11 @@
 
 import { useEffect, useState } from "react";
 
-export default function AnimatedHeading() {
+interface AnimatedHeadingProps {
+    className?: string;
+}
+
+export default function AnimatedHeading({ className = "text-gray-900" }: AnimatedHeadingProps) {
     const [isLoaded, setIsLoaded] = useState(false);
 
     useEffect(() => {
@@ -19,11 +23,11 @@ export default function AnimatedHeading() {
     ];
 
     return (
-        <h1 className="text-5xl font-bold text-gray-900 mb-4 md:text-6xl text-center">
+        <h1 className={`text-5xl font-bold ${className} mb-4 md:text-6xl text-center`}>
             {words.map((word, index) => (
                 <span
                     key={index}
-                    className={`inline-block transition-all duration-500 ease-out ${word.highlight ? "text-blue-600" : ""
+                    className={`inline-block transition-all duration-500 ease-out ${word.highlight ? "text-blue-400" : ""
                         } ${isLoaded
                             ? "opacity-100 translate-y-0"
                             : "opacity-0 translate-y-8"

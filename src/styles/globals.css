@@ -97,7 +97,7 @@
     @apply inline-flex min-h-12 items-center rounded-full border border-white/30 px-6 font-medium transition-colors hover:border-white hover:bg-white hover:text-black;
   }
   .door {
-    @apply inline-flex items-center gap-4 rounded-full bg-white/15 p-2 pr-7 text-lg font-medium transition-colors duration-300 hover:bg-sunset hover:text-black active:bg-sunset active:text-black;
+    @apply flex items-center gap-3 whitespace-nowrap rounded-full bg-white/15 p-2 pr-5 text-lg sm:gap-4 sm:pr-8 font-medium transition-colors duration-300 hover:bg-sunset hover:text-black active:bg-sunset active:text-black;
   }
   .btn-solid {
     @apply border-white bg-white text-black hover:border-sunset hover:bg-sunset;

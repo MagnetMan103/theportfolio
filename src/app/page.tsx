@@ -7,7 +7,7 @@ import Words from "~/components/Words";
 import { ROOTLINE_URL } from "~/lib/site";
 
 const doors = [
-    { href: "/projects", label: "Projects and Hackathons", src: "/assets/loop-hexapod.jpg", position: "" },
+    { href: "/projects", label: "Projects", src: "/assets/loop-hexapod.jpg", position: "" },
     { href: "/story", label: "My Story", src: "/profile.jpg", position: "object-[50%_25%]" },
 ];
 
@@ -70,7 +70,7 @@ export default function HomePage() {
                         </a>
                         , building robots to help with the back-breaking work in agriculture.
                     </p>
-                    <div className="enter mt-10 flex flex-wrap gap-3" style={{ animationDelay: "0.75s" }}>
+                    <div className="enter mt-10 grid w-fit gap-3 min-[375px]:grid-cols-2" style={{ animationDelay: "0.75s" }}>
                         {doors.map(({ href, label, src, position }) => (
                             <Link key={href} href={href} className="door group">
                                 <span className="relative size-12 shrink-0 overflow-hidden rounded-full">

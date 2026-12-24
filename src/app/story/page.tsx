@@ -246,8 +246,8 @@ export default function StoryPage() {
                         }
                     >
                         <p>
-                            Now I&apos;m co-founder and CTO of Rootline Robotics, building robots to empower growers with
-                            precision handling of their crop tasks.
+                            In September 2026, I joined Rootline Robotics as co-founder and CTO, building robots to empower growers
+                            with precision handling of their crop tasks.
                         </p>
                         <p>Every year it gets harder to farm sustainably. Advances in AI are making robots capable of the careful,
                             hands-on work that crops need, and we&apos;re excited to bring them to the field.</p>

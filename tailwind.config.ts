@@ -5,11 +5,11 @@ import tailwindcss_animate from "tailwindcss-animate";
 
 export default {
 	darkMode: ["class"],
-	content: ["./src/**/*.tsx"],
+	content: ["./src/**/*.{ts,tsx}"],
 	theme: {
 		extend: {
 			fontFamily: {
-				sans: ["var(--font-geist-sans)", ...fontFamily.sans],
+				sans: ["var(--font-archivo)", ...fontFamily.sans],
 			},
 			borderRadius: {
 				lg: 'var(--radius)',
@@ -17,6 +17,8 @@ export default {
 				sm: 'calc(var(--radius) - 4px)',
 			},
 			colors: {
+				sunset: '#FFB454',
+				haze: '#A9AFAB',
 				background: 'hsl(var(--background))',
 				foreground: 'hsl(var(--foreground))',
 				card: {

@@ -65,73 +65,184 @@
   }
 }
 
-@layer utilities {
+@layer base {
+  html {
+    color-scheme: dark;
+    background: #000;
+  }
+  body {
+    @apply bg-black text-white antialiased;
+  }
+  :focus-visible {
+    outline: 2px solid theme("colors.sunset");
+    outline-offset: 4px;
+  }
+}
+
+@layer components {
+  .gutter {
+    padding-inline: clamp(1.25rem, 4vw, 4rem);
+  }
+  .display {
+    font-stretch: 112%;
+    font-weight: 650;
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    text-wrap: balance;
+  }
+  .link {
+    @apply font-medium underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-sunset;
+  }
+  .btn {
+    @apply inline-flex min-h-12 items-center rounded-full border border-white/30 px-6 font-medium transition-colors hover:border-white hover:bg-white hover:text-black;
+  }
+  .door {
+    @apply inline-flex items-center gap-4 rounded-full bg-white/15 p-2 pr-7 text-lg font-medium transition-colors duration-300 hover:bg-sunset hover:text-black active:bg-sunset active:text-black;
+  }
+  .btn-solid {
+    @apply border-white bg-white text-black hover:border-sunset hover:bg-sunset;
+  }
+
+  /* Page-load entrance: words rise out of a clipped line. */
+  .word {
+    display: inline-block;
+    overflow: hidden;
+    padding-bottom: 0.14em;
+    margin-bottom: -0.14em;
+    vertical-align: top;
+  }
+  .word > span {
+    display: inline-block;
+    animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .enter {
+    animation: enter 1s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  /* Hero photo comes up out of black, like a camera exposing. */
+  .expose {
+    animation: expose 1.8s 0.2s ease-out both;
+  }
+  .hero-photo {
+    mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 78%, transparent);
+  }
+  @media (min-width: 1024px) {
+    .hero-photo {
+      mask-image: linear-gradient(to right, transparent, #000 38%), linear-gradient(to bottom, #000 78%, transparent);
+      mask-composite: intersect;
+    }
+  }
+
   .floaty {
-    animation-name: floaty;
-    animation-timing-function: ease-in-out;
-    animation-iteration-count: infinite;
+    animation: floaty 9s ease-in-out infinite;
   }
-  .fade-in-up {
-    animation: fadeInUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
+  /* Hold still while someone is aiming at it. */
+  .floaty:hover,
+  .floaty:focus-within {
+    animation-play-state: paused;
   }
-}
 
-@keyframes floaty {
-  0%,
-  100% {
-    transform: translateY(0) rotate(var(--rot, 0deg));
-  }
-  50% {
-    transform: translateY(-16px) rotate(var(--rot, 0deg));
-  }
-}
-
-@keyframes fadeInUp {
-  from {
-    opacity: 0;
-    transform: translateY(50px) scale(0.96);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-
-@keyframes portalIn {
-  from {
-    clip-path: circle(0% at var(--x, 50%) var(--y, 50%));
-  }
-  to {
-    clip-path: circle(150% at var(--x, 50%) var(--y, 50%));
-  }
-}
-
-@keyframes portalOut {
-  from {
-    clip-path: circle(150% at var(--x, 50%) var(--y, 50%));
-    opacity: 1;
-  }
-  to {
-    clip-path: circle(0% at var(--x, 50%) var(--y, 50%));
-    opacity: 0;
-  }
-}
-
-.portal-in {
-  animation: portalIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-}
-
-.portal-out {
-  animation: portalOut 0.45s ease-in forwards;
-}
-
-@media (min-width: 1024px) {
-  .flow-box {
+  /* Detection brackets that lock on to a card. */
+  .bracket {
     position: absolute;
-    top: var(--t);
-    left: var(--l);
-    width: var(--w);
+    width: 1.75rem;
+    height: 1.75rem;
+    opacity: 0;
+    border: 0 solid #fff;
+    transition:
+      transform 0.35s cubic-bezier(0.16, 1, 0.3, 1),
+      opacity 0.2s;
+    pointer-events: none;
+  }
+  .card:hover .bracket,
+  .card:focus-within .bracket {
+    opacity: 1;
+    transform: none;
+  }
+
+  .portal::backdrop {
+    background: rgb(0 0 0 / 0.8);
+    backdrop-filter: blur(10px);
+    animation: fade 0.4s both;
+  }
+  .portal[open] {
+    animation: portal-in 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+  .portal.closing {
+    animation: portal-out 0.32s ease-in both;
+  }
+  .portal.closing::backdrop {
+    animation: fade 0.32s reverse both;
+  }
+
+  .reveal-pre {
+    opacity: 0;
+    transform: translateY(2.5rem);
+  }
+  [data-joint] {
+    transition: background-color 0.3s, border-color 0.3s;
+  }
+  [data-joint][data-reached] {
+    @apply border-sunset bg-sunset;
+  }
+  .reveal-in {
+    transition:
+      opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1),
+      transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
   }
 }
 
+@keyframes rise {
+  from {
+    transform: translateY(110%);
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(2rem);
+  }
+}
+@keyframes expose {
+  from {
+    opacity: 0;
+    filter: brightness(0.2) saturate(0.2);
+  }
+}
+@keyframes floaty {
+  50% {
+    transform: translateY(-5px);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes portal-in {
+  from {
+    clip-path: circle(0 at var(--x) var(--y));
+  }
+  to {
+    clip-path: circle(150% at var(--x) var(--y));
+  }
+}
+@keyframes portal-out {
+  from {
+    clip-path: circle(100% at var(--x) var(--y));
+  }
+  to {
+    clip-path: circle(0 at var(--x) var(--y));
+    opacity: 0;
+  }
+}
 
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after,
+  ::backdrop {
+    animation: none !important;
+    transition: none !important;
+  }
+}

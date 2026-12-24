@@ -11,6 +11,14 @@ const nextConfig = {
         // your project has ESLint errors.
         ignoreDuringBuilds: true,
     },
+    // Sections removed in the redesign; keep old shared links from hitting a 404.
+    async redirects() {
+        return ["/resume", "/archived", "/classes", "/projects/:path+"].map((source) => ({
+            source,
+            destination: "/",
+            permanent: false,
+        }));
+    },
 }
 
 export default nextConfig
